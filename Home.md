@@ -1,0 +1,2 @@
+# Troubleshooting
+* Internal Server Error
