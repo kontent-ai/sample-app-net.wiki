@@ -1,3 +1,8 @@
+# Troubleshooting
+* [Internal Server Error](Internal-Server-Error-when-hitting-"Debug")
+
+***
+
 ## Blog
 * [Kentico Cloud blog](https://kenticocloud.com/blog)
 * [5 Reasons to Use the Kentico Cloud Boilerplate Project](https://devnet.kentico.com/articles/5-reasons-to-use-the-kentico-cloud-boilerplate-project)
@@ -11,8 +16,3 @@
 
 ## Forums
 * [Kentico Cloud Community Forums](https://forums.kenticocloud.com/)
-
-***
-
-# Troubleshooting
-* [Internal Server Error](Internal-Server-Error-when-hitting-"Debug")
