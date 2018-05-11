@@ -2,11 +2,11 @@ The preview functionality in Kentico Cloud works in a way that you can define UR
 
 ![Set URL patterns for content types](https://i.imgur.com/s5E5PR9.png)
 
-The "Preview" button (the eye glyph):
+The "Preview" button (the eyeball glyph):
 
-![The "Preview" button (the eye glyph)](https://i.imgur.com/eryO8mC.png)
+![The "Preview" button (the eyeball glyph)](https://i.imgur.com/eryO8mC.png)
 
-**Important:** The URL patterns above should **correspond to relative URLs of MVC controllers** of the Dancing Goat sample app.
+**Important:** The URL patterns above should **correspond to relative URLs of MVC controllers** of the Dancing Goat sample app. This is because our sample MVC app is designed in the traditional way - one controller per content type.
 
 To make it work, set the `UsePreviewApi` environment value to `true` and paste the preview key to the `PreviewApiKey` environment value.
 
@@ -23,6 +23,8 @@ The environment values in your local web.config file should look like the follow
     ...
 </appSettings>
 ```
+
+The detailed steps can be seen in [the last section below](#setting-up-the-preview-url-in-kentico-cloud).
 
 ## What exactly do these keys do? How do they work?
 
@@ -191,3 +193,28 @@ Select the newly created application and click "Advanced Settings"
 Change the "Physical path" to target the published output.  By default the publish folder profile creates a directory containing the necessary .config and .dll files at: **~\<your site>\bin\Release\PublishOutput**.
 
 Once the physical path has been pointed at the published version of the site, you should be able to visit the live site with the Live site URL.
+
+## Setting up the Preview URL in Kentico Cloud
+
+Now that the front-end application is setup to use the preview URL, and IIS is setup to support a "Live" and "Development" deployment of the application, we can setup the preview functionality in the Kentico Cloud interface.
+
+The [Help article](https://help.kenticocloud.com/define-content-structure/preview/configuring-preview-of-content-items) is useful for setting up new preview URLs, but we want to use an existing content item that has a pre-existing URL slug.
+
+1. Navigate to the article “Coffee Beverages Explained” in the “Inventory”
+1. Click “Create new version” at the top of the content item to create a new “Draft”
+1. Add “PREVIEW” in the “Title” element. This will act as an indictor duroing our tests to show whether we are seeing the draft or published version of the content
+    1. Leave this content item as a “Draft”
+1. Navigate to “Preview URLs”
+1. Check the box “Article” to enable the preview functionality for this content type
+1. Add the “Development” URL we setup in IIS including the {Lang} and {URLslug} macros: 
+1. http://localhost/cloud-sample-app-net-master/{Lang}/articles/{URLslug}
+1. Open the unpublished “Coffee Beverages Explained” article in the "Inventory" and click the eyeball icon
+    1. This should show the article with “PREVIEW” draft content in the article title
+1. Copy the article's URL and paste it into a new browser tab
+1. Change the URL to the “Live” URL we setup in IIS earlier. Example:
+
+_http://localhost/cloud-sample-app-net-master/en-US/articles/coffee-beverages-explained_
+to
+_http://localhost/cloud-sample-live/en-US/articles/coffee-beverages-explained_
+
+You’ll see in step 10 we have two functioning URLs: one showing preview content, and the other showing the published content.  You’re done!  Hopefully this helped clear up questions you may have had about how the preview URLs work and how to set them up, but feel free to contact me with any questions or recommendations for the article.
