@@ -6,6 +6,8 @@ The "Preview" button (the eye glyph):
 
 ![The "Preview" button (the eye glyph)](https://i.imgur.com/eryO8mC.png)
 
+**Important:** The URL patterns above should **correspond to relative URLs of MVC controllers** of the Dancing Goat sample app.
+
 To make it work, set the `UsePreviewApi` environment value to `true` and paste the preview key to the `PreviewApiKey` environment value.
 
 ![Getting the preview key](https://i.imgur.com/47pa3sf.png)
@@ -125,3 +127,67 @@ private async Task<JObject> GetDeliverResponseAsync(string endpointUrl)
 
 ## How can I prevent these keys from being present in my live/production version of the application?
 
+This is more of a generic development question rather than a Kentico-specific one, and there are multiple approaches, but we should still know of a way to achieve this or roughly how it should work.
+
+The cloud sample site is already setup to leverage [.NET web.config transformations](https://msdn.microsoft.com/en-us/library/dd465326(v=vs.110).aspx), so we can use this approach.  In the cloud sample solution, you’ll see _Web.Debug.config_ and _Web.Release.config_ files located under the main _Web.config_ file. These files effectively alter the contents of the Web.config file when the project is deployed/published depending upon the publish profile configuration (seen in **Step #3** below).  You can see in _Web.Release.config_, the file already contains the transformation:
+
+```
+<system.web>
+    <compilation xdt:Transform="RemoveAttributes(debug)" />
+</system.web>
+```
+
+This transformation is removing the attribute _debug="true"_ from `<compilation debug="true" targetFramework="4.6.1" />` in the _Web.config_ when the "Release" configuration is being used during the publish process.
+
+### Step #2
+
+We can tap into this functionality by adding our own web.config transformation to the Web.Release.config file.  Wewill remove the two preview API key elements completely when we publish using the “Release” configuration to prevent unpublished content from being retrieved by our "Release" deployment of the site:
+
+```
+<appSettings>
+    <add key="UsePreviewApi" xdt:Transform="Remove" xdt:Locator="Match(key)"/>
+    <add key="PreviewApiKey" xdt:Transform="Remove" xdt:Locator="Match(key)"/>
+</appSettings>
+```
+
+### Step #3: Configure the Publish Profile and Publish the Project
+
+In Visual Studio:
+1. Select the project in the solution explorer
+1. Click the "Build" menu at the top toolbar and select "Publish _[project name]_"
+1. Select "Folder" and choose a folder within the project (I used the default value "bin\Release\PublishOutput"). At this point, you can see in the "Profile Summary" that there is a "Configuration" property set to "Release".  This means that the Web.Release.config transformation rules are going to be used during this publish.  This can be changed by clicking Settings, but for the purpose of this exercise, we won’t do this
+1. Click "Publish".
+
+You will now have a deployed version of the site in the _~\bin\Release\PublishOutput_ folder.
+
+### Step #4: Configure IIS for both the Development and Live site URLs
+
+Since all of our testing sites are setup under "Default Web Site" (localhost) in our full version of IIS, it makes sense to have this sample site setup the same way.
+
+**Prerequisite step:** Put the sample project directory into the inetpub/wwwroot directory and convert it into a web application in IIS.
+
+**The Development site:**
+
+Similar to all of the other web application/sites we test with, you can convert the sample project to an application in IIS by performing the following:
+
+1. Open IIS
+1. Expand "Sites"
+1. Expand "Default Web Site"
+1. Right click the sample site folder and select "Convert to Application"
+1. Select the Application Pool to be used
+1. Select the site and click "Advanced Settings"
+1. Change the Physical path to target the DancingGoat directory: _C:\inetpub\wwwroot\cloud-sample-app-net-master\DancingGoat_
+
+At this point, you should be able to use the “Browse *:80 link from within IIS to launch the sample site in the browser.  Since this isn’t targeting the “Release” version of the site, the preview API keys in the web.config will be used when browsing, so you should see unpublished content if it is available.
+
+**The Live site:**
+
+In order to simulate a Live environment that doesn’t use the preview API, we will want to create a new application in IIS:
+
+Right-click the “Default Web Site” and select “Add Application”
+Add the site name as an “Alias” (I used “cloud-sample-live” for this example)
+Select the application pool you want the site to use
+Select the newly created application and click "Advanced Settings"
+Change the "Physical path" to target the published output.  By default the publish folder profile creates a directory containing the necessary .config and .dll files at: **~\<your site>\bin\Release\PublishOutput**.
+
+Once the physical path has been pointed at the published version of the site, you should be able to visit the live site with the Live site URL.
