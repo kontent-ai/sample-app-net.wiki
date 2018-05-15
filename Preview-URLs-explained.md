@@ -1,4 +1,4 @@
-The preview functionality in Kentico Cloud works in a way that you can define URL patterns for pages of various content types. These patterns may contain placeholders **{URLslug}** and **{Lang}**, which will be substituted with real values each time the "Preview" button is pressed.
+The preview functionality in Kentico Cloud (referred to as KC later) works in a way that you can define URL patterns for pages of various content types. These patterns may contain the placeholders **{URLslug}** and **{Lang}**, which will be substituted with real values each time the "Preview" button is pressed.
 
 ![Set URL patterns for content types](https://i.imgur.com/s5E5PR9.png)
 
@@ -28,7 +28,7 @@ The detailed steps can be seen in [the last section below](#setting-up-the-previ
 
 ## What exactly do these keys do? How do they work?
 
-In order to really explain this, we have to start with the class that is inherited by all of the MVC controllers in the sample project: [ControllerBase](https://github.com/Kentico/cloud-sample-app-net/blob/master/DancingGoat/Controllers/ControllerBase.cs)
+In order to really explain this, we have to start with the class that is inherited by all of the MVC controllers in the sample project: [ControllerBase](https://github.com/Kentico/cloud-sample-app-net/blob/master/DancingGoat/Controllers/ControllerBase.cs).
 ControllerBase is the controller responsible for creating the DeliveryClients that the MVC controllers use to interact with the Kentico Cloud API. ControllerBase contains a method called CreateDeliveryClient that (among other things) returns KC DeliveryOptions using the GetDeliveryOptions method. This method leverages the .Net ConfigurationProvider to get key/value pairs from the web.config file.
 
 **Sample #1**
@@ -49,7 +49,7 @@ public static DeliveryClient CreateDeliveryClient()
 }
 ```
 
-To break it down simply for the preview URL, we grab the preview API keys from the web.config, store them as a property in an options variable, and then pass the options into the DeliveryClient that we create.  This newly created client is used by the KC .Net SDK call located in an MVC controller:
+For the preview URL, we grab the preview API keys from the web.config, store them as a property in an options variable, and then pass the options into the DeliveryClient that we create.  This newly created client is used by the KC .Net SDK call located in an MVC controller:
 
 **Sample #2**
 
@@ -75,7 +75,7 @@ You can see the client from the **Sample #1** being used in the controller in th
 
 You can check out the [DeliveryClient source code](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/DeliveryClient.cs).
 
-Very early on in this DeliveryClient class, the endpoint URL is determined by the DeliveryOptions that we passed into it back in the ControllerBase in Sample #1:
+Very early on in this DeliveryClient class, the endpoint URL is determined by the DeliveryOptions that we passed into it back in the ControllerBase in **Sample #1**:
 
 **Sample #3** ([link](https://github.com/Kentico/delivery-sdk-net/blob/master/KenticoCloud.Delivery/DeliveryClient.cs#L64))
 
@@ -129,7 +129,7 @@ private async Task<JObject> GetDeliverResponseAsync(string endpointUrl)
 
 ## How can I prevent these keys from being present in my live/production version of the application?
 
-This is more of a generic development question rather than a Kentico-specific one, and there are multiple approaches, but we should still know of a way to achieve this or roughly how it should work.
+This is more of a generic development question rather than a Kentico-specific one, and there are multiple approaches, but providing an example of a way to achieve this may be helpful.
 
 The cloud sample site is already setup to leverage [.NET web.config transformations](https://msdn.microsoft.com/en-us/library/dd465326(v=vs.110).aspx), so we can use this approach.  In the cloud sample solution, you’ll see _Web.Debug.config_ and _Web.Release.config_ files located under the main _Web.config_ file. These files effectively alter the contents of the Web.config file when the project is deployed/published depending upon the publish profile configuration (seen in **Step #3** below).  You can see in _Web.Release.config_, the file already contains the transformation:
 
@@ -143,7 +143,7 @@ This transformation is removing the attribute _debug="true"_ from `<compilation 
 
 ### Step #2
 
-We can tap into this functionality by adding our own web.config transformation to the Web.Release.config file.  Wewill remove the two preview API key elements completely when we publish using the “Release” configuration to prevent unpublished content from being retrieved by our "Release" deployment of the site:
+We can tap into this functionality by adding our own web.config transformation to the Web.Release.config file.  We will remove the two preview API key elements completely when we publish using the “Release” configuration to prevent unpublished content from being retrieved by our "Release" deployment of the site:
 
 ```
 <appSettings>
@@ -164,7 +164,7 @@ You will now have a deployed version of the site in the _~\bin\Release\PublishOu
 
 ### Step #4: Configure IIS for both the Development and Live site URLs
 
-Since all of our testing sites are setup under "Default Web Site" (localhost) in our full version of IIS, it makes sense to have this sample site setup the same way.
+Since it is a typical practice to have testing sites setup under "Default Web Site" (localhost) in a full version of IIS, it makes sense to have this sample site setup the same way for consistency.  Please remember that this is not the **only** way, nor is it a best practice recommendation; it is just **a** way to do set up the sample site in IIS.
 
 **Prerequisite step:** Put the sample project directory into the inetpub/wwwroot directory and convert it into a web application in IIS.
 
@@ -186,11 +186,11 @@ At this point, you should be able to use the “Browse *:80 link from within IIS
 
 In order to simulate a Live environment that doesn’t use the preview API, we will want to create a new application in IIS:
 
-Right-click the “Default Web Site” and select “Add Application”
-Add the site name as an “Alias” (I used “cloud-sample-live” for this example)
-Select the application pool you want the site to use
-Select the newly created application and click "Advanced Settings"
-Change the "Physical path" to target the published output.  By default the publish folder profile creates a directory containing the necessary .config and .dll files at: **~\<your site>\bin\Release\PublishOutput**.
+1. Right-click the “Default Web Site” and select “Add Application”
+1. Add the site name as an “Alias” (I used “cloud-sample-live” for this example)
+1. Select the application pool you want the site to use
+1. Select the newly created application and click "Advanced Settings"
+1. Change the "Physical path" to target the published output.  By default the publish folder profile creates a directory containing the necessary .config and .dll files at: **~\<your site>\bin\Release\PublishOutput**.
 
 Once the physical path has been pointed at the published version of the site, you should be able to visit the live site with the Live site URL.
 
@@ -198,7 +198,7 @@ Once the physical path has been pointed at the published version of the site, yo
 
 Now that the front-end application is setup to use the preview URL, and IIS is setup to support a "Live" and "Development" deployment of the application, we can setup the preview functionality in the Kentico Cloud interface.
 
-The [Help article](https://help.kenticocloud.com/define-content-structure/preview/configuring-preview-of-content-items) is useful for setting up new preview URLs, but we want to use an existing content item that has a pre-existing URL slug.
+The [Help article](https://help.kenticocloud.com/define-content-structure/preview/configuring-preview-of-content-items) is useful for setting up new preview URLs, but for the sake of example, we want to use an existing content item that has a pre-existing URL slug.
 
 1. Navigate to the article “Coffee Beverages Explained” in the “Inventory”
 1. Click “Create new version” at the top of the content item to create a new “Draft”
@@ -217,4 +217,4 @@ _http://localhost/cloud-sample-app-net-master/en-US/articles/coffee-beverages-ex
 to
 _http://localhost/cloud-sample-live/en-US/articles/coffee-beverages-explained_
 
-You’ll see in step 10 we have two functioning URLs: one showing preview content, and the other showing the published content.  You’re done!  Hopefully this helped clear up questions you may have had about how the preview URLs work and how to set them up, but feel free to contact me with any questions or recommendations for the article.
+You’ll see in step 10 we have two functioning URLs: one showing preview content, and the other showing the published content.  You’re done!  Hopefully this helped clear up questions you may have had about how the preview URLs work and how to set them up. Feel free to contact us via the Intercom chat inside Kentico Cloud or on the https://kenticocloud.com/ website with any questions about or recommendations for the article.
