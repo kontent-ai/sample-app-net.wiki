@@ -1,3 +1,5 @@
+![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/cloud-sample-app-net/wiki/Preview-URLs-explained?pixel)
+
 The preview functionality in Kentico Cloud (referred to as KC later) works in a way that you can define URL patterns for pages of various content types. These patterns may contain the placeholders **{URLslug}** and **{Lang}**, which will be substituted with real values each time the "Preview" button is pressed.
 
 ![Set URL patterns for content types](https://i.imgur.com/s5E5PR9.png)
