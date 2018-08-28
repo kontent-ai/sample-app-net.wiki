@@ -1,5 +1,3 @@
-![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/cloud-sample-app-net/wiki/Home?pixel)
-
 # Deep-dive
 * [Preview URLs explained](Preview-URLs-explained)
 
@@ -21,3 +19,5 @@
 
 ## Forums
 * [Kentico Cloud Community Forums](https://forums.kenticocloud.com/)
+
+![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/cloud-sample-app-net/wiki/Home?pixel)
