@@ -11,3 +11,5 @@ Clean the `cloud-sample-app-net\\packages` folder.
 
 # 4
 Run the application again.
+
+![Analytics](https://kentico-ga-beacon.azurewebsites.net/api/UA-69014260-4/Kentico/cloud-sample-app-net/wiki/Internal-Server-Error-when-hitting-"Debug"?pixel)
