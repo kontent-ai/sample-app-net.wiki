@@ -11,8 +11,8 @@
 * [5 Reasons to Use the Kentico Cloud Boilerplate Project](https://devnet.kentico.com/articles/5-reasons-to-use-the-kentico-cloud-boilerplate-project)
 
 ## Documentation
-* [Developer Hub](https://developer.kenticocloud.com/docs)
-* [API Reference](https://developer.kenticocloud.com/v1/reference)
+* [Developer Hub](https://docs.kontent.ai/)
+* [API Reference](https://docs.kontent.ai/reference/kentico-kontent-apis-overview)
 
 ## Product roadmap
 * [Kentico Cloud Roadmap](https://kenticocloud.com/roadmap)
